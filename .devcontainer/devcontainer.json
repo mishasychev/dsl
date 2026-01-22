@@ -1,0 +1,43 @@
+{
+    "image": "ubuntu:24.04",
+    "remoteUser": "root",
+    "workspaceFolder": "/workspaces/dsl",
+    "runArgs": [
+        "--cap-add=SYS_PTRACE",
+        "--security-opt",
+        "seccomp=unconfined"
+    ],
+    "forwardPorts": [],
+    "containerEnv": {
+        "SHELL": "/bin/bash",
+        "PREFIX": "${PREFIX:-~/.local}"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "llvm-vs-code-extensions.vscode-clangd",
+                "ms-vscode.cmake-tools",
+                "GitHub.copilot",
+                "GitHub.copilot-chat"
+            ],
+            "settings": {
+                "cmake.automaticReconfigure": false,
+                "cmake.configureOnEdit":  false,
+                "cmake.configureOnOpen": false,
+                "clangd.path": "/usr/bin/clangd",
+                "clangd.arguments": [
+                    "--background-index",
+                    "--compile-commands-dir=.vscode",
+                    "--clang-tidy",
+                    "--completion-style=detailed",
+                    "--header-insertion=never"
+                ]
+            }
+        }
+    },
+    "postCreateCommand": "./scripts/on_create_command.sh",
+    "mounts": [
+        "source=vscode-extensions,target=/root/.vscode-server/extensions,type=volume",
+        "source=vscode-extensions-insiders,target=/root/.vscode-server-insiders/extensions,type=volume"
+    ]
+}

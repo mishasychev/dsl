@@ -1,0 +1,53 @@
+# Build directories
+build/
+build_test/
+out/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+*.cmake
+!cmake/*.cmake
+!CMakeLists.txt
+!CMakePresets.json
+
+# Compiled binaries
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vs/
+
+# Generated emulator headers (keep source IR.yaml)
+rv32i_emulator.hpp
+rv32im_emulator.hpp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Testing artifacts
+Testing/
+_deps/
+
+# Ninja build files
+.ninja_deps
+.ninja_log
+build.ninja

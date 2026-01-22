@@ -1,0 +1,6152 @@
+---
+config:
+  :name: :rv32im
+  :xlen: 32
+  :endian: :little
+  :extensions:
+  - :I
+  - :M
+registers: []
+memory: []
+instructions:
+- :name: :ADD
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &1 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &5 !ruby/object:SimInfra::Var
+        scope: *1
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &3 !ruby/object:SimInfra::Var
+        scope: *1
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &7 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &4 !ruby/object:SimInfra::Var
+        scope: *1
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &8 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &2 !ruby/object:SimInfra::Var
+        scope: *1
+        name: :_tmp0
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *2
+      - *3
+      - *4
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *5
+      - *2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &6 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *5
+      :rs1: *3
+      :rs2: *4
+      :_tmp0: *2
+    parent:
+  :args:
+  - *6
+  - *7
+  - *8
+  :asm: add rd, rs1, rs2
+  :attrs: {}
+- :name: :SUB
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 32
+  :format: :R
+  :code: &9 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &13 !ruby/object:SimInfra::Var
+        scope: *9
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &11 !ruby/object:SimInfra::Var
+        scope: *9
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &15 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &12 !ruby/object:SimInfra::Var
+        scope: *9
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &16 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &10 !ruby/object:SimInfra::Var
+        scope: *9
+        name: :_tmp1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sub
+      oprnds:
+      - *10
+      - *11
+      - *12
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *13
+      - *10
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &14 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *13
+      :rs1: *11
+      :rs2: *12
+      :_tmp1: *10
+    parent:
+  :args:
+  - *14
+  - *15
+  - *16
+  :asm: sub rd, rs1, rs2
+  :attrs: {}
+- :name: :SLL
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &17 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &22 !ruby/object:SimInfra::Var
+        scope: *17
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &21 !ruby/object:SimInfra::Var
+        scope: *17
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &24 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &19 !ruby/object:SimInfra::Var
+        scope: *17
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &25 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &18 !ruby/object:SimInfra::Var
+        scope: *17
+        name: :_tmp3
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *18
+      - *19
+      - !ruby/object:SimInfra::Constant
+        const: 31
+        scope: *17
+        type: :iconst
+        value: 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &20 !ruby/object:SimInfra::Var
+        scope: *17
+        name: :_tmp4
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sll
+      oprnds:
+      - *20
+      - *21
+      - *18
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *22
+      - *20
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &23 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *22
+      :rs1: *21
+      :rs2: *19
+      :_tmp3: *18
+      :_tmp4: *20
+    parent:
+  :args:
+  - *23
+  - *24
+  - *25
+  :asm: sll rd, rs1, rs2
+  :attrs: {}
+- :name: :SLT
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 2
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &26 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &30 !ruby/object:SimInfra::Var
+        scope: *26
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &28 !ruby/object:SimInfra::Var
+        scope: *26
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &32 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &29 !ruby/object:SimInfra::Var
+        scope: *26
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &33 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &27 !ruby/object:SimInfra::Var
+        scope: *26
+        name: :_tmp5
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *27
+      - *28
+      - *29
+      attrs:
+        :cond: :lt
+    - !ruby/struct:SimInfra::IrStmt
+      name: :if_else
+      oprnds:
+      - *27
+      attrs:
+        :then_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *30
+            - 1
+            attrs:
+          parent: *26
+        :else_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *30
+            - 0
+            attrs:
+          parent: *26
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &31 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *30
+      :rs1: *28
+      :rs2: *29
+      :_tmp5: *27
+    parent:
+  :args:
+  - *31
+  - *32
+  - *33
+  :asm: slt rd, rs1, rs2
+  :attrs: {}
+- :name: :SLTU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &34 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &38 !ruby/object:SimInfra::Var
+        scope: *34
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &36 !ruby/object:SimInfra::Var
+        scope: *34
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &40 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &37 !ruby/object:SimInfra::Var
+        scope: *34
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &41 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &35 !ruby/object:SimInfra::Var
+        scope: *34
+        name: :_tmp6
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *35
+      - *36
+      - *37
+      attrs:
+        :cond: :ltu
+    - !ruby/struct:SimInfra::IrStmt
+      name: :if_else
+      oprnds:
+      - *35
+      attrs:
+        :then_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *38
+            - 1
+            attrs:
+          parent: *34
+        :else_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *38
+            - 0
+            attrs:
+          parent: *34
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &39 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *38
+      :rs1: *36
+      :rs2: *37
+      :_tmp6: *35
+    parent:
+  :args:
+  - *39
+  - *40
+  - *41
+  :asm: sltu rd, rs1, rs2
+  :attrs: {}
+- :name: :XOR
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 4
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &42 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &46 !ruby/object:SimInfra::Var
+        scope: *42
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &44 !ruby/object:SimInfra::Var
+        scope: *42
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &48 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &45 !ruby/object:SimInfra::Var
+        scope: *42
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &49 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &43 !ruby/object:SimInfra::Var
+        scope: *42
+        name: :_tmp7
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :xor
+      oprnds:
+      - *43
+      - *44
+      - *45
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *46
+      - *43
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &47 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *46
+      :rs1: *44
+      :rs2: *45
+      :_tmp7: *43
+    parent:
+  :args:
+  - *47
+  - *48
+  - *49
+  :asm: xor rd, rs1, rs2
+  :attrs: {}
+- :name: :SRL
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &50 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &55 !ruby/object:SimInfra::Var
+        scope: *50
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &54 !ruby/object:SimInfra::Var
+        scope: *50
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &57 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &52 !ruby/object:SimInfra::Var
+        scope: *50
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &58 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &51 !ruby/object:SimInfra::Var
+        scope: *50
+        name: :_tmp9
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *51
+      - *52
+      - !ruby/object:SimInfra::Constant
+        const: 31
+        scope: *50
+        type: :iconst
+        value: 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &53 !ruby/object:SimInfra::Var
+        scope: *50
+        name: :_tmp10
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :srl
+      oprnds:
+      - *53
+      - *54
+      - *51
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *55
+      - *53
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &56 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *55
+      :rs1: *54
+      :rs2: *52
+      :_tmp9: *51
+      :_tmp10: *53
+    parent:
+  :args:
+  - *56
+  - *57
+  - *58
+  :asm: srl rd, rs1, rs2
+  :attrs: {}
+- :name: :SRA
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 32
+  :format: :R
+  :code: &59 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &64 !ruby/object:SimInfra::Var
+        scope: *59
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &63 !ruby/object:SimInfra::Var
+        scope: *59
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &66 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &61 !ruby/object:SimInfra::Var
+        scope: *59
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &67 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &60 !ruby/object:SimInfra::Var
+        scope: *59
+        name: :_tmp12
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *60
+      - *61
+      - !ruby/object:SimInfra::Constant
+        const: 31
+        scope: *59
+        type: :iconst
+        value: 31
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &62 !ruby/object:SimInfra::Var
+        scope: *59
+        name: :_tmp13
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sra
+      oprnds:
+      - *62
+      - *63
+      - *60
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *64
+      - *62
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &65 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *64
+      :rs1: *63
+      :rs2: *61
+      :_tmp12: *60
+      :_tmp13: *62
+    parent:
+  :args:
+  - *65
+  - *66
+  - *67
+  :asm: sra rd, rs1, rs2
+  :attrs: {}
+- :name: :OR
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 6
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &68 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &72 !ruby/object:SimInfra::Var
+        scope: *68
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &70 !ruby/object:SimInfra::Var
+        scope: *68
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &74 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &71 !ruby/object:SimInfra::Var
+        scope: *68
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &75 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &69 !ruby/object:SimInfra::Var
+        scope: *68
+        name: :_tmp14
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :or
+      oprnds:
+      - *69
+      - *70
+      - *71
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *72
+      - *69
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &73 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *72
+      :rs1: *70
+      :rs2: *71
+      :_tmp14: *69
+    parent:
+  :args:
+  - *73
+  - *74
+  - *75
+  :asm: or rd, rs1, rs2
+  :attrs: {}
+- :name: :AND
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 7
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :R
+  :code: &76 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &80 !ruby/object:SimInfra::Var
+        scope: *76
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &78 !ruby/object:SimInfra::Var
+        scope: *76
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &82 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &79 !ruby/object:SimInfra::Var
+        scope: *76
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &83 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &77 !ruby/object:SimInfra::Var
+        scope: *76
+        name: :_tmp15
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *77
+      - *78
+      - *79
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *80
+      - *77
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &81 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *80
+      :rs1: *78
+      :rs2: *79
+      :_tmp15: *77
+    parent:
+  :args:
+  - *81
+  - *82
+  - *83
+  :asm: and rd, rs1, rs2
+  :attrs: {}
+- :name: :ADDI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &84 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &89 !ruby/object:SimInfra::Var
+        scope: *84
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &88 !ruby/object:SimInfra::Var
+        scope: *84
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &91 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &86 !ruby/object:SimInfra::Var
+        scope: *84
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &92 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &85 !ruby/object:SimInfra::Var
+        scope: *84
+        name: :_tmp16
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *85
+      - *86
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &87 !ruby/object:SimInfra::Var
+        scope: *84
+        name: :_tmp17
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *87
+      - *88
+      - *85
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *89
+      - *87
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &90 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *89
+      :rs1: *88
+      :imm: *86
+      :_tmp16: *85
+      :_tmp17: *87
+    parent:
+  :args:
+  - *90
+  - *91
+  - *92
+  :asm: addi rd, rs1, imm
+  :attrs: {}
+- :name: :SLTI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 2
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &93 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &98 !ruby/object:SimInfra::Var
+        scope: *93
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &97 !ruby/object:SimInfra::Var
+        scope: *93
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &100 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &95 !ruby/object:SimInfra::Var
+        scope: *93
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &101 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &94 !ruby/object:SimInfra::Var
+        scope: *93
+        name: :_tmp18
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *94
+      - *95
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &96 !ruby/object:SimInfra::Var
+        scope: *93
+        name: :_tmp19
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *96
+      - *97
+      - *94
+      attrs:
+        :cond: :lt
+    - !ruby/struct:SimInfra::IrStmt
+      name: :if_else
+      oprnds:
+      - *96
+      attrs:
+        :then_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *98
+            - 1
+            attrs:
+          parent: *93
+        :else_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *98
+            - 0
+            attrs:
+          parent: *93
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &99 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *98
+      :rs1: *97
+      :imm: *95
+      :_tmp18: *94
+      :_tmp19: *96
+    parent:
+  :args:
+  - *99
+  - *100
+  - *101
+  :asm: slti rd, rs1, imm
+  :attrs: {}
+- :name: :SLTIU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &102 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &107 !ruby/object:SimInfra::Var
+        scope: *102
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &106 !ruby/object:SimInfra::Var
+        scope: *102
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &109 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &104 !ruby/object:SimInfra::Var
+        scope: *102
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &110 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &103 !ruby/object:SimInfra::Var
+        scope: *102
+        name: :_tmp20
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *103
+      - *104
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &105 !ruby/object:SimInfra::Var
+        scope: *102
+        name: :_tmp21
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *105
+      - *106
+      - *103
+      attrs:
+        :cond: :ltu
+    - !ruby/struct:SimInfra::IrStmt
+      name: :if_else
+      oprnds:
+      - *105
+      attrs:
+        :then_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *107
+            - 1
+            attrs:
+          parent: *102
+        :else_scope: !ruby/object:SimInfra::ScopedBlock
+          tree:
+          - !ruby/struct:SimInfra::IrStmt
+            name: :let
+            oprnds:
+            - *107
+            - 0
+            attrs:
+          parent: *102
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &108 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *107
+      :rs1: *106
+      :imm: *104
+      :_tmp20: *103
+      :_tmp21: *105
+    parent:
+  :args:
+  - *108
+  - *109
+  - *110
+  :asm: sltiu rd, rs1, imm
+  :attrs: {}
+- :name: :XORI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 4
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &111 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &116 !ruby/object:SimInfra::Var
+        scope: *111
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &115 !ruby/object:SimInfra::Var
+        scope: *111
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &118 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &113 !ruby/object:SimInfra::Var
+        scope: *111
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &119 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &112 !ruby/object:SimInfra::Var
+        scope: *111
+        name: :_tmp22
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *112
+      - *113
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &114 !ruby/object:SimInfra::Var
+        scope: *111
+        name: :_tmp23
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :xor
+      oprnds:
+      - *114
+      - *115
+      - *112
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *116
+      - *114
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &117 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *116
+      :rs1: *115
+      :imm: *113
+      :_tmp22: *112
+      :_tmp23: *114
+    parent:
+  :args:
+  - *117
+  - *118
+  - *119
+  :asm: xori rd, rs1, imm
+  :attrs: {}
+- :name: :ORI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 6
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &120 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &125 !ruby/object:SimInfra::Var
+        scope: *120
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &124 !ruby/object:SimInfra::Var
+        scope: *120
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &127 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &122 !ruby/object:SimInfra::Var
+        scope: *120
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &128 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &121 !ruby/object:SimInfra::Var
+        scope: *120
+        name: :_tmp24
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *121
+      - *122
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &123 !ruby/object:SimInfra::Var
+        scope: *120
+        name: :_tmp25
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :or
+      oprnds:
+      - *123
+      - *124
+      - *121
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *125
+      - *123
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &126 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *125
+      :rs1: *124
+      :imm: *122
+      :_tmp24: *121
+      :_tmp25: *123
+    parent:
+  :args:
+  - *126
+  - *127
+  - *128
+  :asm: ori rd, rs1, imm
+  :attrs: {}
+- :name: :ANDI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 7
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &129 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &134 !ruby/object:SimInfra::Var
+        scope: *129
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &133 !ruby/object:SimInfra::Var
+        scope: *129
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &136 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &131 !ruby/object:SimInfra::Var
+        scope: *129
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &137 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &130 !ruby/object:SimInfra::Var
+        scope: *129
+        name: :_tmp26
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *130
+      - *131
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &132 !ruby/object:SimInfra::Var
+        scope: *129
+        name: :_tmp27
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *132
+      - *133
+      - *130
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *134
+      - *132
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &135 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *134
+      :rs1: *133
+      :imm: *131
+      :_tmp26: *130
+      :_tmp27: *132
+    parent:
+  :args:
+  - *135
+  - *136
+  - *137
+  :asm: andi rd, rs1, imm
+  :attrs: {}
+- :name: :SLLI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :shamt
+    from: 24
+    to: 20
+    value: :shamt
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :I_SHIFT
+  :code: &138 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &142 !ruby/object:SimInfra::Var
+        scope: *138
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &140 !ruby/object:SimInfra::Var
+        scope: *138
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &144 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &141 !ruby/object:SimInfra::Var
+        scope: *138
+        name: :shamt
+        type: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_shamt
+      oprnds:
+      - :shamt
+      - &145 !ruby/object:SimInfra::Shamt
+        name: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &139 !ruby/object:SimInfra::Var
+        scope: *138
+        name: :_tmp28
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sll
+      oprnds:
+      - *139
+      - *140
+      - *141
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *142
+      - *139
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &143 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *142
+      :rs1: *140
+      :shamt: *141
+      :_tmp28: *139
+    parent:
+  :args:
+  - *143
+  - *144
+  - *145
+  :asm: slli rd, rs1, shamt
+  :attrs: {}
+- :name: :SRLI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :shamt
+    from: 24
+    to: 20
+    value: :shamt
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 0
+  :format: :I_SHIFT
+  :code: &146 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &150 !ruby/object:SimInfra::Var
+        scope: *146
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &148 !ruby/object:SimInfra::Var
+        scope: *146
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &152 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &149 !ruby/object:SimInfra::Var
+        scope: *146
+        name: :shamt
+        type: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_shamt
+      oprnds:
+      - :shamt
+      - &153 !ruby/object:SimInfra::Shamt
+        name: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &147 !ruby/object:SimInfra::Var
+        scope: *146
+        name: :_tmp29
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :srl
+      oprnds:
+      - *147
+      - *148
+      - *149
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *150
+      - *147
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &151 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *150
+      :rs1: *148
+      :shamt: *149
+      :_tmp29: *147
+    parent:
+  :args:
+  - *151
+  - *152
+  - *153
+  :asm: srli rd, rs1, shamt
+  :attrs: {}
+- :name: :SRAI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 19
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :shamt
+    from: 24
+    to: 20
+    value: :shamt
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 32
+  :format: :I_SHIFT
+  :code: &154 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &158 !ruby/object:SimInfra::Var
+        scope: *154
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &156 !ruby/object:SimInfra::Var
+        scope: *154
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &160 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &157 !ruby/object:SimInfra::Var
+        scope: *154
+        name: :shamt
+        type: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_shamt
+      oprnds:
+      - :shamt
+      - &161 !ruby/object:SimInfra::Shamt
+        name: :shamt
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &155 !ruby/object:SimInfra::Var
+        scope: *154
+        name: :_tmp30
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sra
+      oprnds:
+      - *155
+      - *156
+      - *157
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *158
+      - *155
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &159 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *158
+      :rs1: *156
+      :shamt: *157
+      :_tmp30: *155
+    parent:
+  :args:
+  - *159
+  - *160
+  - *161
+  :asm: srai rd, rs1, shamt
+  :attrs: {}
+- :name: :LB
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &162 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &169 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &166 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &171 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &164 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &172 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &163 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :_tmp31
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *163
+      - *164
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &165 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :_tmp32
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *165
+      - *166
+      - *163
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &167 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :_tmp33
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :load
+      oprnds:
+      - *167
+      - *165
+      attrs:
+        :width: 8
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &168 !ruby/object:SimInfra::Var
+        scope: *162
+        name: :_tmp34
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *168
+      - *167
+      attrs:
+        :bits: 8
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *169
+      - *168
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &170 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *169
+      :rs1: *166
+      :imm: *164
+      :_tmp31: *163
+      :_tmp32: *165
+      :_tmp33: *167
+      :_tmp34: *168
+    parent:
+  :args:
+  - *170
+  - *171
+  - *172
+  :asm: lb rd, imm(rs1)
+  :attrs: {}
+- :name: :LH
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &173 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &180 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &177 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &182 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &175 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &183 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &174 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :_tmp35
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *174
+      - *175
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &176 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :_tmp36
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *176
+      - *177
+      - *174
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &178 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :_tmp37
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :load
+      oprnds:
+      - *178
+      - *176
+      attrs:
+        :width: 16
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &179 !ruby/object:SimInfra::Var
+        scope: *173
+        name: :_tmp38
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *179
+      - *178
+      attrs:
+        :bits: 16
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *180
+      - *179
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &181 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *180
+      :rs1: *177
+      :imm: *175
+      :_tmp35: *174
+      :_tmp36: *176
+      :_tmp37: *178
+      :_tmp38: *179
+    parent:
+  :args:
+  - *181
+  - *182
+  - *183
+  :asm: lh rd, imm(rs1)
+  :attrs: {}
+- :name: :LW
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 2
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &184 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &190 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &188 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &192 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &186 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &193 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &185 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :_tmp39
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *185
+      - *186
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &187 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :_tmp40
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *187
+      - *188
+      - *185
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &189 !ruby/object:SimInfra::Var
+        scope: *184
+        name: :_tmp41
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :load
+      oprnds:
+      - *189
+      - *187
+      attrs:
+        :width: 32
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *190
+      - *189
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &191 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *190
+      :rs1: *188
+      :imm: *186
+      :_tmp39: *185
+      :_tmp40: *187
+      :_tmp41: *189
+    parent:
+  :args:
+  - *191
+  - *192
+  - *193
+  :asm: lw rd, imm(rs1)
+  :attrs: {}
+- :name: :LBU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 4
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &194 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &201 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &198 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &203 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &196 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &204 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &195 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :_tmp42
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *195
+      - *196
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &197 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :_tmp43
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *197
+      - *198
+      - *195
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &199 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :_tmp44
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :load
+      oprnds:
+      - *199
+      - *197
+      attrs:
+        :width: 8
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &200 !ruby/object:SimInfra::Var
+        scope: *194
+        name: :_tmp45
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :zext
+      oprnds:
+      - *200
+      - *199
+      attrs:
+        :bits: 8
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *201
+      - *200
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &202 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *201
+      :rs1: *198
+      :imm: *196
+      :_tmp42: *195
+      :_tmp43: *197
+      :_tmp44: *199
+      :_tmp45: *200
+    parent:
+  :args:
+  - *202
+  - *203
+  - *204
+  :asm: lbu rd, imm(rs1)
+  :attrs: {}
+- :name: :LHU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &205 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &212 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &209 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &214 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &207 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &215 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &206 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :_tmp46
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *206
+      - *207
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &208 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :_tmp47
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *208
+      - *209
+      - *206
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &210 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :_tmp48
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :load
+      oprnds:
+      - *210
+      - *208
+      attrs:
+        :width: 16
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &211 !ruby/object:SimInfra::Var
+        scope: *205
+        name: :_tmp49
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :zext
+      oprnds:
+      - *211
+      - *210
+      attrs:
+        :bits: 16
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *212
+      - *211
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &213 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *212
+      :rs1: *209
+      :imm: *207
+      :_tmp46: *206
+      :_tmp47: *208
+      :_tmp48: *210
+      :_tmp49: *211
+    parent:
+  :args:
+  - *213
+  - *214
+  - *215
+  :asm: lhu rd, imm(rs1)
+  :attrs: {}
+- :name: :SB
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 35
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 7
+    hi: 4
+    lo: 0
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 25
+    hi: 11
+    lo: 5
+  :format: :S
+  :code: &216 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &220 !ruby/object:SimInfra::Var
+        scope: *216
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &222 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &221 !ruby/object:SimInfra::Var
+        scope: *216
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &223 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &218 !ruby/object:SimInfra::Var
+        scope: *216
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &224 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &217 !ruby/object:SimInfra::Var
+        scope: *216
+        name: :_tmp50
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *217
+      - *218
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &219 !ruby/object:SimInfra::Var
+        scope: *216
+        name: :_tmp51
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *219
+      - *220
+      - *217
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :store
+      oprnds:
+      - *219
+      - *221
+      attrs:
+        :width: 8
+    vars:
+      :rs1: *220
+      :rs2: *221
+      :imm: *218
+      :_tmp50: *217
+      :_tmp51: *219
+    parent:
+  :args:
+  - *222
+  - *223
+  - *224
+  :asm: sb rs2, imm(rs1)
+  :attrs: {}
+- :name: :SH
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 35
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 7
+    hi: 4
+    lo: 0
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 25
+    hi: 11
+    lo: 5
+  :format: :S
+  :code: &225 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &229 !ruby/object:SimInfra::Var
+        scope: *225
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &231 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &230 !ruby/object:SimInfra::Var
+        scope: *225
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &232 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &227 !ruby/object:SimInfra::Var
+        scope: *225
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &233 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &226 !ruby/object:SimInfra::Var
+        scope: *225
+        name: :_tmp52
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *226
+      - *227
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &228 !ruby/object:SimInfra::Var
+        scope: *225
+        name: :_tmp53
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *228
+      - *229
+      - *226
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :store
+      oprnds:
+      - *228
+      - *230
+      attrs:
+        :width: 16
+    vars:
+      :rs1: *229
+      :rs2: *230
+      :imm: *227
+      :_tmp52: *226
+      :_tmp53: *228
+    parent:
+  :args:
+  - *231
+  - *232
+  - *233
+  :asm: sh rs2, imm(rs1)
+  :attrs: {}
+- :name: :SW
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 35
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 7
+    hi: 4
+    lo: 0
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 2
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 25
+    hi: 11
+    lo: 5
+  :format: :S
+  :code: &234 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &238 !ruby/object:SimInfra::Var
+        scope: *234
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &240 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &239 !ruby/object:SimInfra::Var
+        scope: *234
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &241 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &236 !ruby/object:SimInfra::Var
+        scope: *234
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &242 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &235 !ruby/object:SimInfra::Var
+        scope: *234
+        name: :_tmp54
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *235
+      - *236
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &237 !ruby/object:SimInfra::Var
+        scope: *234
+        name: :_tmp55
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *237
+      - *238
+      - *235
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :store
+      oprnds:
+      - *237
+      - *239
+      attrs:
+        :width: 32
+    vars:
+      :rs1: *238
+      :rs2: *239
+      :imm: *236
+      :_tmp54: *235
+      :_tmp55: *237
+    parent:
+  :args:
+  - *240
+  - *241
+  - *242
+  :asm: sw rs2, imm(rs1)
+  :attrs: {}
+- :name: :BEQ
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &243 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &245 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &251 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &246 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &252 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &249 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &253 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &244 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :_tmp56
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *244
+      - *245
+      - *246
+      attrs:
+        :cond: :eq
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &247 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :_tmp57
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *247
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &248 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :_tmp58
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *248
+      - *249
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &250 !ruby/object:SimInfra::Var
+        scope: *243
+        name: :_tmp59
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *250
+      - *247
+      - *248
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *244
+      - *250
+      attrs:
+    vars:
+      :rs1: *245
+      :rs2: *246
+      :imm: *249
+      :_tmp56: *244
+      :_tmp57: *247
+      :_tmp58: *248
+      :_tmp59: *250
+    parent:
+  :args:
+  - *251
+  - *252
+  - *253
+  :asm: beq rs1, rs2, imm
+  :attrs: {}
+- :name: :BNE
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &254 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &256 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &262 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &257 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &263 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &260 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &264 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &255 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :_tmp60
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *255
+      - *256
+      - *257
+      attrs:
+        :cond: :ne
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &258 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :_tmp61
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *258
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &259 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :_tmp62
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *259
+      - *260
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &261 !ruby/object:SimInfra::Var
+        scope: *254
+        name: :_tmp63
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *261
+      - *258
+      - *259
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *255
+      - *261
+      attrs:
+    vars:
+      :rs1: *256
+      :rs2: *257
+      :imm: *260
+      :_tmp60: *255
+      :_tmp61: *258
+      :_tmp62: *259
+      :_tmp63: *261
+    parent:
+  :args:
+  - *262
+  - *263
+  - *264
+  :asm: bne rs1, rs2, imm
+  :attrs: {}
+- :name: :BLT
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 4
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &265 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &267 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &273 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &268 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &274 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &271 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &275 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &266 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :_tmp64
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *266
+      - *267
+      - *268
+      attrs:
+        :cond: :lt
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &269 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :_tmp65
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *269
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &270 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :_tmp66
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *270
+      - *271
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &272 !ruby/object:SimInfra::Var
+        scope: *265
+        name: :_tmp67
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *272
+      - *269
+      - *270
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *266
+      - *272
+      attrs:
+    vars:
+      :rs1: *267
+      :rs2: *268
+      :imm: *271
+      :_tmp64: *266
+      :_tmp65: *269
+      :_tmp66: *270
+      :_tmp67: *272
+    parent:
+  :args:
+  - *273
+  - *274
+  - *275
+  :asm: blt rs1, rs2, imm
+  :attrs: {}
+- :name: :BGE
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &276 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &278 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &284 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &279 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &285 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &282 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &286 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &277 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :_tmp68
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *277
+      - *278
+      - *279
+      attrs:
+        :cond: :ge
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &280 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :_tmp69
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *280
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &281 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :_tmp70
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *281
+      - *282
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &283 !ruby/object:SimInfra::Var
+        scope: *276
+        name: :_tmp71
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *283
+      - *280
+      - *281
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *277
+      - *283
+      attrs:
+    vars:
+      :rs1: *278
+      :rs2: *279
+      :imm: *282
+      :_tmp68: *277
+      :_tmp69: *280
+      :_tmp70: *281
+      :_tmp71: *283
+    parent:
+  :args:
+  - *284
+  - *285
+  - *286
+  :asm: bge rs1, rs2, imm
+  :attrs: {}
+- :name: :BLTU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 6
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &287 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &289 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &295 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &290 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &296 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &293 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &297 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &288 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :_tmp72
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *288
+      - *289
+      - *290
+      attrs:
+        :cond: :ltu
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &291 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :_tmp73
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *291
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &292 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :_tmp74
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *292
+      - *293
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &294 !ruby/object:SimInfra::Var
+        scope: *287
+        name: :_tmp75
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *294
+      - *291
+      - *292
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *288
+      - *294
+      attrs:
+    vars:
+      :rs1: *289
+      :rs2: *290
+      :imm: *293
+      :_tmp72: *288
+      :_tmp73: *291
+      :_tmp74: *292
+      :_tmp75: *294
+    parent:
+  :args:
+  - *295
+  - *296
+  - *297
+  :asm: bltu rs1, rs2, imm
+  :attrs: {}
+- :name: :BGEU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 99
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 7
+    to: 7
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 11
+    to: 8
+    hi: 4
+    lo: 1
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 7
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 25
+    hi: 10
+    lo: 5
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 12
+    lo: 12
+  :format: :B
+  :code: &298 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &300 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &306 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &301 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &307 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &304 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &308 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 13
+        signed: true
+      attrs:
+        :bits: 13
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &299 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :_tmp76
+        type: :bool
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :cmp
+      oprnds:
+      - *299
+      - *300
+      - *301
+      attrs:
+        :cond: :geu
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &302 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :_tmp77
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *302
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &303 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :_tmp78
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *303
+      - *304
+      attrs:
+        :bits: 13
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &305 !ruby/object:SimInfra::Var
+        scope: *298
+        name: :_tmp79
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *305
+      - *302
+      - *303
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :branch
+      oprnds:
+      - *299
+      - *305
+      attrs:
+    vars:
+      :rs1: *300
+      :rs2: *301
+      :imm: *304
+      :_tmp76: *299
+      :_tmp77: *302
+      :_tmp78: *303
+      :_tmp79: *305
+    parent:
+  :args:
+  - *306
+  - *307
+  - *308
+  :asm: bgeu rs1, rs2, imm
+  :attrs: {}
+- :name: :JAL
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 111
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 19
+    to: 12
+    hi: 19
+    lo: 12
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 20
+    to: 20
+    hi: 11
+    lo: 11
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 30
+    to: 21
+    hi: 10
+    lo: 1
+  - !ruby/struct:SimInfra::ImmFieldPart
+    name: :imm
+    from: 31
+    to: 31
+    hi: 20
+    lo: 20
+  :format: :J
+  :code: &309 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &312 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &315 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &318 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 21
+        signed: true
+      attrs:
+        :bits: 21
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &310 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :_tmp80
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *310
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 4
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &311 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :_tmp82
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *311
+      - *310
+      - !ruby/object:SimInfra::Constant
+        const: 4
+        scope: *309
+        type: :iconst
+        value: 4
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *312
+      - *311
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &313 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :_tmp83
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *313
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &314 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :_tmp84
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *314
+      - *315
+      attrs:
+        :bits: 21
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &316 !ruby/object:SimInfra::Var
+        scope: *309
+        name: :_tmp85
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *316
+      - *313
+      - *314
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :set_pc
+      oprnds:
+      - *316
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &317 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *312
+      :imm: *315
+      :_tmp80: *310
+      :_tmp82: *311
+      :_tmp83: *313
+      :_tmp84: *314
+      :_tmp85: *316
+    parent:
+  :args:
+  - *317
+  - *318
+  :asm: jal rd, imm
+  :attrs: {}
+- :name: :JALR
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 103
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 20
+    value: :imm12
+  :format: :I
+  :code: &319 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &322 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &326 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &329 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &324 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &330 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 12
+        signed: true
+      attrs:
+        :bits: 12
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &320 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :_tmp86
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *320
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 4
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &321 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :_tmp88
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *321
+      - *320
+      - !ruby/object:SimInfra::Constant
+        const: 4
+        scope: *319
+        type: :iconst
+        value: 4
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *322
+      - *321
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &323 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :_tmp89
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sext
+      oprnds:
+      - *323
+      - *324
+      attrs:
+        :bits: 12
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &325 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :_tmp90
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *325
+      - *326
+      - *323
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - -2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &327 !ruby/object:SimInfra::Var
+        scope: *319
+        name: :_tmp92
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :and
+      oprnds:
+      - *327
+      - *325
+      - !ruby/object:SimInfra::Constant
+        const: -2
+        scope: *319
+        type: :iconst
+        value: -2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :set_pc
+      oprnds:
+      - *327
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &328 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *322
+      :rs1: *326
+      :imm: *324
+      :_tmp86: *320
+      :_tmp88: *321
+      :_tmp89: *323
+      :_tmp90: *325
+      :_tmp92: *327
+    parent:
+  :args:
+  - *328
+  - *329
+  - *330
+  :asm: jalr rd, rs1, imm
+  :attrs: {}
+- :name: :LUI
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 55
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 12
+    value: :imm20
+  :format: :U
+  :code: &331 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &334 !ruby/object:SimInfra::Var
+        scope: *331
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &333 !ruby/object:SimInfra::Var
+        scope: *331
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &336 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 20
+        signed: true
+      attrs:
+        :bits: 20
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 12
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &332 !ruby/object:SimInfra::Var
+        scope: *331
+        name: :_tmp94
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sll
+      oprnds:
+      - *332
+      - *333
+      - !ruby/object:SimInfra::Constant
+        const: 12
+        scope: *331
+        type: :iconst
+        value: 12
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *334
+      - *332
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &335 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *334
+      :imm: *333
+      :_tmp94: *332
+    parent:
+  :args:
+  - *335
+  - *336
+  :asm: lui rd, imm
+  :attrs: {}
+- :name: :AUIPC
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 23
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :imm
+    from: 31
+    to: 12
+    value: :imm20
+  :format: :U
+  :code: &337 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &342 !ruby/object:SimInfra::Var
+        scope: *337
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &340 !ruby/object:SimInfra::Var
+        scope: *337
+        name: :imm
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :decode_imm
+      oprnds:
+      - :imm
+      - &344 !ruby/object:SimInfra::Imm
+        name: :imm
+        bits: 20
+        signed: true
+      attrs:
+        :bits: 20
+        :signed: true
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &338 !ruby/object:SimInfra::Var
+        scope: *337
+        name: :_tmp95
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :get_pc
+      oprnds:
+      - *338
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_const
+      oprnds:
+      - 12
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &339 !ruby/object:SimInfra::Var
+        scope: *337
+        name: :_tmp97
+        type: :imm
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :sll
+      oprnds:
+      - *339
+      - *340
+      - !ruby/object:SimInfra::Constant
+        const: 12
+        scope: *337
+        type: :iconst
+        value: 12
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &341 !ruby/object:SimInfra::Var
+        scope: *337
+        name: :_tmp98
+        type: :u32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :add
+      oprnds:
+      - *341
+      - *338
+      - *339
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *342
+      - *341
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &343 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *342
+      :imm: *340
+      :_tmp95: *338
+      :_tmp97: *339
+      :_tmp98: *341
+    parent:
+  :args:
+  - *343
+  - *344
+  :asm: auipc rd, imm
+  :attrs: {}
+- :name: :MUL
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 0
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &345 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &349 !ruby/object:SimInfra::Var
+        scope: *345
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &347 !ruby/object:SimInfra::Var
+        scope: *345
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &351 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &348 !ruby/object:SimInfra::Var
+        scope: *345
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &352 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &346 !ruby/object:SimInfra::Var
+        scope: *345
+        name: :_tmp99
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :mul
+      oprnds:
+      - *346
+      - *347
+      - *348
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *349
+      - *346
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &350 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *349
+      :rs1: *347
+      :rs2: *348
+      :_tmp99: *346
+    parent:
+  :args:
+  - *350
+  - *351
+  - *352
+  :asm: mul rd, rs1, rs2
+  :attrs: {}
+- :name: :MULH
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 1
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &353 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &357 !ruby/object:SimInfra::Var
+        scope: *353
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &355 !ruby/object:SimInfra::Var
+        scope: *353
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &359 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &356 !ruby/object:SimInfra::Var
+        scope: *353
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &360 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &354 !ruby/object:SimInfra::Var
+        scope: *353
+        name: :_tmp100
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :mulh
+      oprnds:
+      - *354
+      - *355
+      - *356
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *357
+      - *354
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &358 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *357
+      :rs1: *355
+      :rs2: *356
+      :_tmp100: *354
+    parent:
+  :args:
+  - *358
+  - *359
+  - *360
+  :asm: mulh rd, rs1, rs2
+  :attrs: {}
+- :name: :MULHSU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 2
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &361 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &365 !ruby/object:SimInfra::Var
+        scope: *361
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &363 !ruby/object:SimInfra::Var
+        scope: *361
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &367 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &364 !ruby/object:SimInfra::Var
+        scope: *361
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &368 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &362 !ruby/object:SimInfra::Var
+        scope: *361
+        name: :_tmp101
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :mulhsu
+      oprnds:
+      - *362
+      - *363
+      - *364
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *365
+      - *362
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &366 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *365
+      :rs1: *363
+      :rs2: *364
+      :_tmp101: *362
+    parent:
+  :args:
+  - *366
+  - *367
+  - *368
+  :asm: mulhsu rd, rs1, rs2
+  :attrs: {}
+- :name: :MULHU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 3
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &369 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &373 !ruby/object:SimInfra::Var
+        scope: *369
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &371 !ruby/object:SimInfra::Var
+        scope: *369
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &375 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &372 !ruby/object:SimInfra::Var
+        scope: *369
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &376 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &370 !ruby/object:SimInfra::Var
+        scope: *369
+        name: :_tmp102
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :mulhu
+      oprnds:
+      - *370
+      - *371
+      - *372
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *373
+      - *370
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &374 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *373
+      :rs1: *371
+      :rs2: *372
+      :_tmp102: *370
+    parent:
+  :args:
+  - *374
+  - *375
+  - *376
+  :asm: mulhu rd, rs1, rs2
+  :attrs: {}
+- :name: :DIV
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 4
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &377 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &381 !ruby/object:SimInfra::Var
+        scope: *377
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &379 !ruby/object:SimInfra::Var
+        scope: *377
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &383 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &380 !ruby/object:SimInfra::Var
+        scope: *377
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &384 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &378 !ruby/object:SimInfra::Var
+        scope: *377
+        name: :_tmp103
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :div
+      oprnds:
+      - *378
+      - *379
+      - *380
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *381
+      - *378
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &382 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *381
+      :rs1: *379
+      :rs2: *380
+      :_tmp103: *378
+    parent:
+  :args:
+  - *382
+  - *383
+  - *384
+  :asm: div rd, rs1, rs2
+  :attrs: {}
+- :name: :DIVU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 5
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &385 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &389 !ruby/object:SimInfra::Var
+        scope: *385
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &387 !ruby/object:SimInfra::Var
+        scope: *385
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &391 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &388 !ruby/object:SimInfra::Var
+        scope: *385
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &392 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &386 !ruby/object:SimInfra::Var
+        scope: *385
+        name: :_tmp104
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :divu
+      oprnds:
+      - *386
+      - *387
+      - *388
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *389
+      - *386
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &390 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *389
+      :rs1: *387
+      :rs2: *388
+      :_tmp104: *386
+    parent:
+  :args:
+  - *390
+  - *391
+  - *392
+  :asm: divu rd, rs1, rs2
+  :attrs: {}
+- :name: :REM
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 6
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &393 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &397 !ruby/object:SimInfra::Var
+        scope: *393
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &395 !ruby/object:SimInfra::Var
+        scope: *393
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &399 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &396 !ruby/object:SimInfra::Var
+        scope: *393
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &400 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &394 !ruby/object:SimInfra::Var
+        scope: *393
+        name: :_tmp105
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :rem
+      oprnds:
+      - *394
+      - *395
+      - *396
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *397
+      - *394
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &398 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *397
+      :rs1: *395
+      :rs2: *396
+      :_tmp105: *394
+    parent:
+  :args:
+  - *398
+  - *399
+  - *400
+  :asm: rem rd, rs1, rs2
+  :attrs: {}
+- :name: :REMU
+  :fields:
+  - !ruby/struct:SimInfra::Field
+    name: :opcode
+    from: 6
+    to: 0
+    value: 51
+  - !ruby/struct:SimInfra::Field
+    name: :rd
+    from: 11
+    to: 7
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct3
+    from: 14
+    to: 12
+    value: 7
+  - !ruby/struct:SimInfra::Field
+    name: :rs1
+    from: 19
+    to: 15
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :rs2
+    from: 24
+    to: 20
+    value: :reg
+  - !ruby/struct:SimInfra::Field
+    name: :funct7
+    from: 31
+    to: 25
+    value: 1
+  :format: :R
+  :code: &401 !ruby/object:SimInfra::Scope
+    tree:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &405 !ruby/object:SimInfra::Var
+        scope: *401
+        name: :rd
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &403 !ruby/object:SimInfra::Var
+        scope: *401
+        name: :rs1
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs1
+      - &407 !ruby/object:SimInfra::XReg
+        name: :rs1
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &404 !ruby/object:SimInfra::Var
+        scope: *401
+        name: :rs2
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :getreg
+      oprnds:
+      - :rs2
+      - &408 !ruby/object:SimInfra::XReg
+        name: :rs2
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :new_var
+      oprnds:
+      - &402 !ruby/object:SimInfra::Var
+        scope: *401
+        name: :_tmp106
+        type: :i32
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :remu
+      oprnds:
+      - *402
+      - *403
+      - *404
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :let
+      oprnds:
+      - *405
+      - *402
+      attrs:
+    - !ruby/struct:SimInfra::IrStmt
+      name: :setreg
+      oprnds:
+      - &406 !ruby/object:SimInfra::XReg
+        name: :rd
+      - :rd
+      attrs:
+    vars:
+      :rd: *405
+      :rs1: *403
+      :rs2: *404
+      :_tmp106: *402
+    parent:
+  :args:
+  - *406
+  - *407
+  - *408
+  :asm: remu rd, rs1, rs2
+  :attrs: {}
