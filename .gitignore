@@ -35,10 +35,6 @@ Makefile
 *~
 .vs/
 
-# Generated emulator headers (keep source IR.yaml)
-rv32i_emulator.hpp
-rv32im_emulator.hpp
-
 # OS files
 .DS_Store
 Thumbs.db
